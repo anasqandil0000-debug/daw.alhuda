@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأذكار والمسبحة | ضوء الهدى</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">ضوء الهدى</a>
+      <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="adhkar.html" class="active">الأذكار</a>
+        <a href="tower.html">برج الساعة</a>
+        <a href="fatwa.html">فتاوى</a>
+        <a href="life.html">في حياتنا</a>
+        <a href="ranks.html">ترفع الدرجات</a>
+        <a href="mistakes.html">أخطاء شائعة</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="greeting-box"><span id="greeting-text">أهلاً بك</span></div>
+      <h1>الأذكار والمسبحة</h1>
+      <p>كل دورة تسبيح (33 مرة) تمنحك +10 نقاط تُحفظ تلقائياً مع رصيدك.</p>
+      <p style="margin-top:8px; color:var(--gold);">رصيدك الحالي: <strong id="adhkar-points-view">0</strong> نقطة</p>
+    </section>
+
+    <section id="tasbih-list" class="grid-cards"></section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const state = loadState();
+      const view = document.getElementById("adhkar-points-view");
+      const wrap = document.getElementById("tasbih-list");
+      if (view) view.textContent = state.totalPoints;
+      if (!wrap || !window.DAW_DATA?.adhkar) return;
+
+      wrap.innerHTML = window.DAW_DATA.adhkar.map((z, idx) => `
+        <article class="card">
+          <span class="tag">هدف: ${z.target}</span>
+          <h3>${z.phrase}</h3>
+          <p>العدّاد: <strong id="cnt-${idx}">0</strong> / ${z.target}</p>
+          <button class="btn" style="margin-top:12px;" onclick="stepTasbih(${idx}, ${z.target})">سبّح (+1)</button>
+        </article>
+      `).join("");
+
+      window.stepTasbih = (idx, target) => {
+        state.tasbih = state.tasbih || {};
+        state.tasbih[idx] = (state.tasbih[idx] || 0) + 1;
+        if (state.tasbih[idx] % target === 0) {
+          state.totalPoints += 10;
+          window.DawAnim?.toast("أتممت الدورة! +10 نقاط ✨");
+        }
+        saveState(state);
+        document.getElementById(`cnt-${idx}`).textContent = state.tasbih[idx];
+        if (view) view.textContent = state.totalPoints;
+      };
+    });
+  </script>
+</body>
+</html>
