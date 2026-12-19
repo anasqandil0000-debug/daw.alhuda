@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ضوء الهدى | الرئيسية ومتابع الصلاة</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">ضوء الهدى</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="fatwa.html">فتاوى</a>
+        <a href="life.html">في حياتنا</a>
+        <a href="ranks.html">ترفع الدرجات</a>
+        <a href="mistakes.html">أخطاء شائعة</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="greeting-box">
+        <span id="greeting-text">أهلاً بك في ضوء الهدى</span>
+      </div>
+      <h1>منصة ضوء الهدى</h1>
+      <p>حافظ على صلاتك وسجّلها يومياً لتجمع النقاط، وتصفّح الفتاوى والتذكيرات التي تنير يومك.</p>
+      <div style="margin-top:14px;">
+        <button id="change-name-btn" class="btn btn-outline" style="width:auto; padding:6px 14px; font-size:0.82rem;">تغيير الاسم</button>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <strong id="total-points">0</strong>
+        <span>مجموع نقاطك</span>
+      </div>
+      <div class="stat-card">
+        <strong id="today-count">0 / 5</strong>
+        <span>صلوات اليوم</span>
+      </div>
+      <div class="stat-card">
+        <strong id="total-prayers">0</strong>
+        <span>إجمالي الصلوات المسجّلة</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">سجّل صلواتك اليوم</h2>
+    <section id="prayer-grid" class="prayer-grid"></section>
+
+    <h2 class="section-title">أقسام الموقع</h2>
+    <section class="grid-cards">
+      <a href="fatwa.html" class="card" style="text-decoration:none; color:inherit;">
+        <span class="tag">01</span>
+        <h3>الفتاوى والمسائل</h3>
+        <p>إجابات مختصرة وموثقة لأكثر الأسئلة التي تهمنا.</p>
+      </a>
+      <a href="life.html" class="card" style="text-decoration:none; color:inherit;">
+        <span class="tag">02</span>
+        <h3>في حياتنا اليومية</h3>
+        <p>تأملات عملية للطمأنينة وتنظيم اليوم والعبادة.</p>
+      </a>
+      <a href="ranks.html" class="card" style="text-decoration:none; color:inherit;">
+        <span class="tag">03</span>
+        <h3>أعمال ترفع الدرجات</h3>
+        <p>سنن وأذكار وأعمال يسيرة بأجر عظيم.</p>
+      </a>
+      <a href="mistakes.html" class="card" style="text-decoration:none; color:inherit;">
+        <span class="tag">04</span>
+        <h3>أخطاء شائعة</h3>
+        <p>تنبيهات لطيفة لتصحيح أفعال ومفاهيم غير صحيحة.</p>
+      </a>
+    </section>
+
+    <footer>
+      <p>© 2026 ضوء الهدى | <a href="https://instagram.com/daw.alhuda">@daw.alhuda</a></p>
+    </footer>
+  </main>
+
+  <div id="welcome-modal" class="modal-backdrop">
+    <div class="modal">
+      <h2>أهلاً بك في ضوء الهدى</h2>
+      <p>ما اسمك؟ سنحفظه في جهازك لنرحّب بك وتحفظ نقاط صلواتك في كل مرة تعود فيها.</p>
+      <form id="welcome-form">
+        <input id="user-name-input" type="text" placeholder="اكتب اسمك هنا (مثلاً: محمد)" required />
+        <button type="submit" class="btn">حفظ وبدء الاستخدام</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
